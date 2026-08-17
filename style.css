@@ -811,6 +811,23 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; color: var(--ch
   text-align: center;
 }
 
+.contact__redirect .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+.contact__redirect .btn--outline-light {
+  color: #24303a;
+  border: 1px solid #d5dce2;
+  background: #f7f8f9;
+  margin-top: 0.7rem;
+}
+
+.contact__redirect .btn--outline-light:hover {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
 /* ============================================================
    Footer
    ============================================================ */

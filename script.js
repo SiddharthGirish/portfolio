@@ -6,8 +6,7 @@
    4. Typing animation (hero title)
    5. Reveal-on-scroll
    6. Animated counters
-   7. Contact form validation (frontend only)
-   8. Footer year
+   7. Footer year
    ============================================================ */
 
 (function () {
@@ -193,66 +192,8 @@
     animateCounters();
   }
 
-  /* ---------- 7. Contact form validation ---------- */
-  var sendBtn = document.getElementById("sendBtn");
 
-  var fields = {
-    name:    { input: document.getElementById("fName"),    error: document.getElementById("errName") },
-    email:   { input: document.getElementById("fEmail"),   error: document.getElementById("errEmail") },
-    subject: { input: document.getElementById("fSubject"), error: document.getElementById("errSubject") },
-    message: { input: document.getElementById("fMessage"), error: document.getElementById("errMessage") }
-  };
-
-  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function setError(field, message) {
-    field.error.textContent = message;
-    field.input.classList.toggle("is-invalid", Boolean(message));
-  }
-
-  function validateField(key) {
-    var field = fields[key];
-    var value = field.input.value.trim();
-
-    if (!value) {
-      setError(field, "This field is required.");
-      return false;
-    }
-    if (key === "email" && !emailPattern.test(value)) {
-      setError(field, "Enter a valid email address.");
-      return false;
-    }
-    if (key === "message" && value.length < 10) {
-      setError(field, "Message should be at least 10 characters.");
-      return false;
-    }
-    setError(field, "");
-    return true;
-  }
-
-  // Live validation: clear errors as the user fixes them
-  Object.keys(fields).forEach(function (key) {
-    fields[key].input.addEventListener("input", function () {
-      if (fields[key].error.textContent) validateField(key);
-    });
-  });
-
-  sendBtn.addEventListener("click", function () {
-    var valid = Object.keys(fields)
-      .map(validateField)
-      .every(Boolean);
-
-    var success = document.getElementById("formSuccess");
-
-    if (valid) {
-      success.textContent = "Message ready — thanks, " + fields.name.input.value.trim() + "! (Connect a backend or a service like Formspree to deliver it.)";
-      Object.keys(fields).forEach(function (key) { fields[key].input.value = ""; });
-    } else {
-      success.textContent = "";
-    }
-  });
-
-  /* ---------- 8. Footer year ---------- */
+  /* ---------- 7. Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Initialize state on load
